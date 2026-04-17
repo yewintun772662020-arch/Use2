@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+        <html>
+          <head>
+            <title data-id="th-modified">Web Page</title>
+            
+          <meta property="og:title" content="Web Page" data-id="th-modified"><meta name="description" content="code" data-id="th-modified"><meta property="og:description" content="code" data-id="th-modified"><meta property="og:image" content="https://tiiny.host/assets/logo-purple-bg.png" data-id="th-modified"><meta property="og:url" content="https://chocolate-francesca-90.tiiny.site/" data-id="th-modified"><meta property="og:type" content="website" data-id="th-modified"><script defer data-domain="chocolate-francesca-90.tiiny.site" src="https://analytics.tiiny.site/js/plausible.js"></script><script type="text/javascript" src="https://tiiny.host/ad-script.js"></script></head>
+          <body>
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f0f2f5; }
+        .container { max-width: 450px; margin: auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h3 { text-align: center; color: #333; }
+        
+        .total-box { background: #007bff; color: white; padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px; font-size: 1.2em; }
+        
+        input { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+        button { width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px; }
+        button:active { background: #218838; }
+
+        .list-container { margin-top: 25px; border-top: 2px solid #eee; padding-top: 10px; }
+        .list-item { background: #fff; border-bottom: 1px solid #eee; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .note { color: #666; font-size: 0.9em; display: block; }
+        .amount { font-weight: bold; color: #d9534f; }
+        .clear-btn { background: #dc3545; font-size: 12px; padding: 5px 10px; margin-top: 20px; width: auto; display: block; margin-left: auto; margin-right: auto; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3>အသုံးစရိတ် မှတ်တမ်း</h3>
+    
+    <div class="total-box">
+        စုစုပေါင်း: <span id="totalAmount">0</span> Ks
+    </div>
+
+    <input type="number" id="amount" placeholder="ငွေပမာဏ (Ks)" inputmode="numeric">
+    <input type="text" id="note" placeholder="ဘာအတွက်သုံးတာလဲ (Note)">
+    <button onclick="addExpense()">စာရင်းသွင်းမည်</button>
+
+    <div class="list-container" id="expenseList">
+        </div>
+
+    <button class="clear-btn" onclick="clearAll()">စာရင်းအားလုံးဖျက်မည်</button>
+</div>
+
+<script>
+    let expenses = JSON.parse(localStorage.getItem('myExpenses')) || [];
+
+    // App စဖွင့်ချင်း ဒေတာတွေ ပြန်ပြရန်
+    renderExpenses();
+
+    function addExpense() {
+        const amountInput = document.getElementById('amount');
+        const noteInput = document.getElementById('note');
+        
+        const amount = parseFloat(amountInput.value);
+        const note = noteInput.value;
+        
+        if (!amount || note === '') {
+            alert("အချက်အလက် မှန်ကန်စွာ ဖြည့်ပါ");
+            return;
+        }
+
+        const newExpense = {
+            id: Date.now(),
+            amount: amount,
+            note: note
+        };
+
+        expenses.push(newExpense);
+        saveData();
+        renderExpenses();
+
+        // Input ရှင်းလင်းခြင်း
+        amountInput.value = '';
+        noteInput.value = '';
+    }
+
+    function renderExpenses() {
+        const list = document.getElementById('expenseList');
+        const totalDisplay = document.getElementById('totalAmount');
+        list.innerHTML = '';
+        
+        let total = 0;
+
+        expenses.slice().reverse().forEach(item => {
+            total += item.amount;
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `
+                <div>
+                    <span class="note">${item.note}</span>
+                </div>
+                <span class="amount">-${item.amount} Ks</span>
+            `;
+            list.appendChild(div);
+        });
+
+        totalDisplay.innerText = total.toLocaleString(); // ကော်မာလေးတွေနဲ့ လှလှပပပြရန်
+    }
+
+    function saveData() {
+        localStorage.setItem('myExpenses', JSON.stringify(expenses));
+    }
+
+    function clearAll() {
+        if(confirm("စာရင်းအားလုံးကို ဖျက်ပစ်မှာ သေချာပါသလား?")) {
+            expenses = [];
+            saveData();
+            renderExpenses();
+        }
+    }
+</script>
+
+</body>
+</html>
+
+          </body>
+        </html>
